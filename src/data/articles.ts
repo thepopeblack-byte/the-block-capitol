@@ -1,10 +1,17 @@
-import markdown from "../content/build-series-kaduna.md?raw";
-import { buildSeriesArticle } from "./article-metadata";
+import { articleMetadata } from "./article-metadata";
 import { renderArticleBody } from "../lib/article-markdown";
 
-export const articles = [{
-  ...buildSeriesArticle,
-  path: `/articles/${buildSeriesArticle.slug}`,
-  readingMinutes: Math.ceil(markdown.split(/\s+/).length / 220),
-  body: renderArticleBody(markdown),
-}];
+const content = import.meta.glob("../content/*.md", {
+  query: "?raw", import: "default", eager: true,
+}) as Record<string, string>;
+
+export const articles = articleMetadata.map((article) => {
+  const markdown = content[`../content/${article.contentFile}`];
+  if (!markdown) throw new Error(`Missing article content: ${article.contentFile}`);
+  return {
+    ...article,
+    path: `/articles/${article.slug}`,
+    readingMinutes: Math.max(1, Math.ceil(markdown.trim().split(/\s+/).length / 220)),
+    body: renderArticleBody(markdown, article.figures),
+  };
+});

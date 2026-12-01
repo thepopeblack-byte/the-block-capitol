@@ -18,10 +18,10 @@ export default function ArticlesPage() {
           <h2 id="latest-articles">Latest articles</h2>
           <span>From the community</span>
         </div>
-        {articles.map((article) => (
+        {articles.map((article, index) => (
           <article className="article-card" key={article.slug}>
-            <Link to={article.path} className="article-card-image" aria-label={`Read ${article.title}`}>
-              <img src={article.cover} alt={article.coverAlt} width="1800" height="1200" loading="eager" />
+            <Link to={article.path} className={`article-card-image article-image-${article.coverStyle}`} aria-label={`Read ${article.title}`}>
+              <img src={article.cover} alt={article.coverAlt} width={article.coverWidth} height={article.coverHeight} loading={index === 0 ? "eager" : "lazy"} />
             </Link>
             <div className="article-card-copy">
               <p className="eyebrow">{article.category}</p>
@@ -51,8 +51,10 @@ export function ArticlePage() {
           <p className="article-deck">{article.description}</p>
           <div className="article-byline"><span>By {article.author}</span><time dateTime={article.published}>{article.publishedLabel}</time><span><Clock3 size={15} aria-hidden="true" /> {article.readingMinutes} min read</span></div>
         </header>
-        <figure className="site-container article-cover">
-          <img src={article.cover} alt={article.coverAlt} width="1800" height="1200" loading="eager" />
+        <figure className={`site-container article-cover article-cover-${article.coverStyle}`}>
+          <a href={article.cover} target="_blank" rel="noopener noreferrer" aria-label="View the full event photo (opens in a new tab)">
+            <img src={article.cover} alt={article.coverAlt} width={article.coverWidth} height={article.coverHeight} loading="eager" />
+          </a>
           <figcaption>{article.coverCaption}</figcaption>
         </figure>
         <div className="article-prose" dangerouslySetInnerHTML={{ __html: article.body }} />

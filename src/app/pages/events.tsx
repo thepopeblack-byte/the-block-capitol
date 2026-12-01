@@ -18,7 +18,7 @@ import {
 } from "../../data/site";
 import Partners from "../../components/main/partners";
 import { Link } from "react-router-dom";
-import { articles } from "../../data/articles";
+import { buildSeriesArticle, edgeWalletArticle } from "../../data/article-metadata";
 import "./events.css";
 
 const rsvpUrl = buildSeries.rsvpUrl;
@@ -104,9 +104,10 @@ export default function EventsPage() {
               </h2>
               <p className="events-subtitle">Build your privacy. Take control.</p>
               <p className="events-description">
-                Ready to explore Web3, privacy, and self-custody? Join{" "}
-                {edgeWalletMeetup.organizer} as we introduce privacy-focused Web3
-                to the {edgeWalletMeetup.community} through a Meetup & Learn.
+                {edgeWalletMeetup.organizer} and {edgeWalletMeetup.community}
+                {" "}came together at The BlockCapitol to explore digital privacy
+                and self-custody. The meetup welcomed 20 attendees and recorded
+                12 verified new wallet setups.
               </p>
               <dl className="events-facts">
                 <div>
@@ -132,20 +133,18 @@ export default function EventsPage() {
                   <dd>{edgeWalletMeetup.venue}</dd>
                 </div>
               </dl>
-              <h3 className="meetup-expect-title">What to expect</h3>
+              <h3 className="meetup-expect-title">What we explored</h3>
               <ul className="meetup-topics">
                 {edgeWalletMeetup.topics.map((topic) => (
                   <li key={topic}>{topic}</li>
                 ))}
               </ul>
-              <a
+              <Link
                 className="events-cta"
-                href={edgeWalletMeetup.rsvpUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={`/articles/${edgeWalletArticle.slug}`}
               >
-                Register on Luma <ArrowUpRight size={20} aria-hidden="true" />
-              </a>
+                Read the event recap <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
               <p className="events-contact">
                 Questions about this event?{" "}
                 <a href={contactEmailUrl}>{contactEmail}</a>
@@ -208,7 +207,7 @@ export default function EventsPage() {
               </dl>
               <Link
                 className="events-cta"
-                to={articles[0].path}
+                to={`/articles/${buildSeriesArticle.slug}`}
               >
                 Read the event recap <ArrowUpRight size={20} aria-hidden="true" />
               </Link>

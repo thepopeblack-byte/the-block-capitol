@@ -42,3 +42,13 @@ The user supplied the complete recap and four event photographs. All four are us
 - `IMG_6581.jpg` → `demo.jpg`: a technical demonstration during the programme.
 
 JPEG copies are resized proportionally to 1800 × 1200 at quality 85, with fresh bitmap encoding to omit original metadata. Source files in Downloads are untouched. Captions describe visible activity; the copy supplies names, attendance and awards. Photos retain their original colours and the interface uses existing brand tokens.
+
+## Edge Wallet meetup recap — December 1, 2026
+
+Selected three of the five supplied portraits from `Pictures/edge` for the November 14 meetup recap:
+
+- `WhatsApp Image 2026-11-22 at 10.04.33 PM (1).jpeg` → `public/articles/edge-wallet-kaduna/community.jpg`: the group cover gives the clearest view of the gathering. The 4:3 cover view reduces empty ceiling space; the full original frame opens from the article cover.
+- `WhatsApp Image 2026-11-22 at 10.04.34 PM.jpeg` → `community-members.jpg`: two attendees with event materials.
+- `WhatsApp Image 2026-11-22 at 10.04.33 PM (2).jpeg` → `meetup-moment.jpg`: an attendee beside the partner banner, paired with the other portrait in the article.
+
+The two additional solo portraits were omitted to keep this short recap focused. Selected files retain their native dimensions and are JPEG encoded at quality 85 without source metadata. Source files are untouched. Captions avoid assigning names or wallet setup status to people in the photographs. Event date, attendance, and setup counts come from the user's recap; publication date is December 1, 2026.
