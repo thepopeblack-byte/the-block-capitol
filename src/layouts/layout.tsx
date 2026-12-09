@@ -13,7 +13,7 @@ const metadata: Record<string, { title: string; description: string }> = {
   "/events": {
     title: "Events & Past Gatherings — The BlockCapitol",
     description:
-      "Explore the BlockCapitol Build Series, Edge Wallet meetups, and past community events in Kaduna.",
+      "Join Beyond NYSC on December 14, 2026, 9:30–11:30 AM at The BlockCapitol, Kaduna. Explore scholarships, tech careers and job readiness, plus past community events.",
   },
   "/articles": {
     title: "Articles — Stories & Ideas from The BlockCapitol",

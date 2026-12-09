@@ -52,3 +52,7 @@ Selected three of the five supplied portraits from `Pictures/edge` for the Novem
 - `WhatsApp Image 2026-11-22 at 10.04.33 PM (2).jpeg` → `meetup-moment.jpg`: an attendee beside the partner banner, paired with the other portrait in the article.
 
 The two additional solo portraits were omitted to keep this short recap focused. Selected files retain their native dimensions and are JPEG encoded at quality 85 without source metadata. Source files are untouched. Captions avoid assigning names or wallet setup status to people in the photographs. Event date, attendance, and setup counts come from the user's recap; publication date is December 1, 2026.
+
+## Beyond NYSC — December 14, 2026
+
+The supplied Beyond NYSC flyer is copied unchanged to `public/events/beyond-nysc-december-2026.png` (1086 × 1448). The complete flyer is displayed without cropping and opens at full resolution. Event copy, RSVP, time, venue, refreshments and partner names come from the user. The year is 2026, matching Monday, December 14. Surrounding UI retains the existing brand tokens; supplied artwork retains its original colours.

@@ -105,6 +105,9 @@
 .upcoming-event {
   padding-bottom: 56px;
 }
+.beyond-nysc-topics { display: grid; gap: 16px; margin-block: 16px 28px; padding: 0; list-style: none; font-size: 14px; line-height: 1.7; }
+.beyond-nysc-topics li { padding-left: 14px; border-left: 2px solid var(--orange); }
+.beyond-nysc-topics strong, .beyond-nysc-topics span { display: block; }
 .meetup-flyer {
   justify-content: center;
 }

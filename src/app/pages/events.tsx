@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   buildSeries,
+  beyondNysc,
   contactEmail,
   contactEmailUrl,
   edgeWalletEvent,
@@ -58,6 +59,9 @@ export default function EventsPage() {
             people exploring AI, blockchain, Web3, and digital solutions.
           </p>
           <nav className="events-page-nav" aria-label="Explore events">
+            <a className="text-link" href="#beyond-nysc">
+              Beyond NYSC <ArrowRight size={15} aria-hidden="true" />
+            </a>
             <a className="text-link" href="#edge-wallet-meetup-kaduna">
               Edge Wallet meetup <ArrowRight size={15} aria-hidden="true" />
             </a>
@@ -72,6 +76,34 @@ export default function EventsPage() {
             </a>
           </nav>
         </header>
+
+        <article className="events-container upcoming-event" id="beyond-nysc" aria-labelledby="beyond-nysc-title">
+          <div className="events-feature">
+            <div className="events-flyer meetup-flyer">
+              <a href={beyondNysc.flyer} target="_blank" rel="noopener noreferrer" aria-label="View the full Beyond NYSC flyer (opens in a new tab)">
+                <img src={beyondNysc.flyer} alt="Beyond NYSC: Unlocking Global Opportunities, Scholarships & Career Pathways. A post-service career and tech workshop for outgoing corps members, at The BlockCapitol, Kaduna." width="1086" height="1448" decoding="async" />
+              </a>
+            </div>
+            <div className="events-details">
+              <p className="events-eyebrow">Upcoming event · Career & Tech</p>
+              <h2 id="beyond-nysc-title">Beyond <span>NYSC</span></h2>
+              <p className="events-subtitle">Unlocking global opportunities, scholarships & career pathways</p>
+              <p className="events-description">The BlockCapitol, in partnership with {beyondNysc.partners.join(" and ")}, invites outgoing NYSC corps members to a focused post-service career and tech session designed to help you transition with clarity and direction.</p>
+              <dl className="events-facts">
+                <div><CalendarDays aria-hidden="true" /><dt>Date</dt><dd><time dateTime={beyondNysc.date}>{beyondNysc.dates}</time></dd></div>
+                <div><Clock3 aria-hidden="true" /><dt>Time</dt><dd>{beyondNysc.time}<small>West Africa Time (WAT)</small></dd></div>
+                <div><MapPin aria-hidden="true" /><dt>Venue</dt><dd>{beyondNysc.venue}</dd></div>
+              </dl>
+              <h3 className="meetup-expect-title">What you’ll explore</h3>
+              <ul className="beyond-nysc-topics">
+                {beyondNysc.topics.map((topic) => <li key={topic.title}><strong>{topic.title}</strong><span>{topic.description}</span></li>)}
+              </ul>
+              <a className="events-cta" href={beyondNysc.rsvpUrl} target="_blank" rel="noopener noreferrer">Reserve your spot on Luma <ArrowUpRight size={20} aria-hidden="true" /></a>
+              <p className="events-description">Light refreshments will be served.</p>
+              <p className="events-contact">Questions about this session? <a href={contactEmailUrl}>{contactEmail}</a></p>
+            </div>
+          </div>
+        </article>
 
         <article
           className="events-container upcoming-event"

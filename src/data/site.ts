@@ -2,6 +2,21 @@ export const contactEmail = "admin@theblockcapitol.com";
 export const contactEmailUrl = `mailto:${contactEmail}`;
 export const whatsappUrl =
   "https://chat.whatsapp.com/DxFc0h7uzye0RVtWAHQtHW?s=cl&p=a&mlu=4&ilr=4&iam=2";
+export const beyondNysc = {
+  title: "Beyond NYSC",
+  date: "2026-12-14",
+  dates: "Monday, December 14, 2026",
+  time: "9:30 AM – 11:30 AM",
+  venue: "The BlockCapitol, Kaduna",
+  rsvpUrl: "https://luma.com/y1xxpz84",
+  flyer: "/events/beyond-nysc-december-2026.png",
+  partners: ["Bannuu Allied Partners Ltd", "InfoHive Education Consulting"],
+  topics: [
+    { title: "Global Scholarships", description: "Pathways to international opportunities and fully funded programs." },
+    { title: "Tech & Digital Careers", description: "Navigating remote tech roles and freelancing beyond your service year." },
+    { title: "Career & Job Readiness", description: "Global CV strategies, LinkedIn optimisation, and corporate pathways." },
+  ],
+};
 export const buildSeries = {
   title: "The BlockCapitol Build Series",
   dates: "November 9, 10 & 12, 2026",
@@ -48,6 +63,13 @@ export const edgeWalletMeetup = {
   ],
 };
 export const partners = [
+  ...beyondNysc.partners.map((name) => ({
+    name,
+    role: "Beyond NYSC career and tech session partner",
+    logo: null,
+    href: "/events#beyond-nysc",
+    action: "Explore Beyond NYSC",
+  })),
   {
     name: "Africa’s Talking",
     role: "Build Series partner",
