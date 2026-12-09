@@ -52,8 +52,8 @@ Recommended production path:
 
 1. Build and push the Docker image to Docker Hub or GHCR.
 2. Update `docker-compose.secretvm.yml` with the pushed image.
-3. Update the existing `sapphire-tarsier` SecretVM (The Blockcapitol) with `docker-compose.secretvm.yml`, preserving filesystem persistence.
-4. The production compose includes Traefik on ports `80` and `443` and routes HTTPS for `theblockcapitol.com`, `www.theblockcapitol.com`, and `sapphire-tarsier.vm.scrtlabs.com` to the app on container port `80`.
+3. Update the existing `gold-gopher` SecretVM (The Blockcapitol) with `docker-compose.secretvm.yml`, preserving filesystem persistence.
+4. The production compose includes Traefik on ports `80` and `443` and routes HTTPS for `theblockcapitol.com`, `www.theblockcapitol.com`, and `gold-gopher.vm.scrtlabs.com` to the app on container port `80`.
 5. Preserve the `letsencrypt` volume so certificates survive updates. Port `3000` is used by the local compose files only.
 
 Local build compose is included as `docker-compose.local.yml`; the SecretVM compose should pull a registry image unless you are using SecretVM's additional-file/archive flow.
