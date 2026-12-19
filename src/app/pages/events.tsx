@@ -132,16 +132,18 @@ export default function EventsPage() {
     <main id="main-content" className="site-container events-page" tabIndex={-1}>
       <header className="page-heading">
         <h1>Events<span aria-hidden="true">.</span></h1>
-        {upcoming && <Link className="page-link" to="#past-events">Past events <ArrowDown size={17} aria-hidden="true" /></Link>}
+        {upcoming ? (
+          <Link className="page-link" to="#past-events">Past events <ArrowDown size={17} aria-hidden="true" /></Link>
+        ) : (
+          <div className="event-updates">
+            <p>Get the next workshop announcement on WhatsApp.</p>
+            <a className="page-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Join the community <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </header>
-      {upcoming ? <Workshop /> : (
-        <div className="event-updates">
-          <p>Get the next workshop announcement on WhatsApp.</p>
-          <a className="page-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            Join the community <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-        </div>
-      )}
+      {upcoming && <Workshop />}
       <section id="past-events" aria-labelledby="past-title">
         <header className="archive-heading">
           <h2 id="past-title">Past events</h2>

@@ -1,21 +1,21 @@
 .articles-page,
 .article-page {
-  padding-bottom: clamp(64px, 8vw, 112px);
+  padding-bottom: var(--page-end);
 }
 .article-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 60px clamp(28px, 3vw, 44px);
+  gap: 36px clamp(24px, 2.5vw, 36px);
 }
 .story-link { display: block; border-radius: 14px; }
 .story-link img { transition: transform .45s ease; }
-.story-link .story-meta { margin-top: 24px; }
+.story-link .story-meta { margin-top: 16px; }
 .story-link h2 {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  margin-top: 12px;
+  margin-top: 8px;
   font-size: clamp(24px, 2.55vw, 34px);
   font-weight: 660;
   letter-spacing: -.043em;
@@ -32,14 +32,14 @@
 .story-link:is(:hover, :focus-visible) img { transform: scale(1.025); }
 .story-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
 .story-summary {
-  margin-top: 14px;
-  line-height: 1.7;
+  margin-top: 10px;
+  line-height: 1.65;
   letter-spacing: -.01em;
   font-size: 16px;
   max-width: 51ch;
   color: var(--muted);
 }
-.article-page { padding-top: clamp(24px, 3.6vw, 50px); }
+.article-page { padding-top: clamp(10px, 1.6vw, 24px); }
 .article-header,
 .article-cover {
   margin-inline: auto;
@@ -50,7 +50,7 @@
   line-height: 1.12;
   letter-spacing: -.052em;
   font-weight: 690;
-  margin-top: 26px;
+  margin-top: 14px;
   text-wrap: balance;
 }
 .article-byline {
@@ -58,7 +58,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
-  margin: 24px 0 38px;
+  margin: 16px 0 24px;
 }
 .article-byline > span {
   font-size: 14px;
@@ -79,9 +79,9 @@
   margin-inline: auto;
 }
 .article-prose {
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(24px, 2.5vw, 36px);
   font-size: clamp(17px, 1.55vw, 18px);
-  line-height: 1.85;
+  line-height: 1.75;
   letter-spacing: -.009em;
   overflow-wrap: anywhere;
 }
@@ -90,7 +90,7 @@
   font-size: clamp(20px, 2vw, 24px);
   letter-spacing: -.025em;
   line-height: 1.55;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .article-prose > p:first-child strong { font-weight: 520; }
 .article-prose :is(h2,h3) {
@@ -98,7 +98,7 @@
   letter-spacing: -.036em;
   text-wrap: pretty;
   line-height: 1.24;
-  margin: 1.85em 0 .65em;
+  margin: 1.2em 0 .5em;
 }
 .article-prose h2 { font-size: clamp(26px, 2.6vw, 33px); }
 .article-prose h3 { font-size: clamp(21px, 2.1vw, 25px); }
@@ -106,7 +106,7 @@
   text-decoration: underline var(--orange);
   text-underline-offset: 4px;
 }
-.article-prose :is(figure,.article-photo-grid) { margin-block: 2.25em; }
+.article-prose :is(figure,.article-photo-grid) { margin-block: 1.6em; }
 .article-prose figure img { width: 100%; border-radius: 10px; }
 .article-photo-grid {
   display: grid;
@@ -115,25 +115,28 @@
 }
 .article-photo-grid figure { margin: 0; }
 .read-next {
-  border-top: 1px solid var(--line);
-  margin-top: 56px;
-  padding-top: 32px;
+  margin-top: var(--section-gap);
 }
 .read-next .story-link {
   display: grid;
   grid-template-columns: 25% 1fr;
   align-items: center;
   gap: 24px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .read-next h2 { margin: 0; font-size: clamp(20px, 2vw, 26px); }
+@media (min-width: 721px) and (min-height: 900px) {
+  .article-list .story-image { aspect-ratio: 1.5; }
+}
+@media (min-width: 721px) and (orientation: portrait) {
+  .articles-page { max-width: 840px; }
+  .article-list { grid-template-columns: 1fr; }
+  .article-list .story-image { aspect-ratio: 1.9; }
+}
 @media (max-width: 720px) {
-  .article-list { grid-template-columns: minmax(0, 1fr); gap: 46px; }
-  .story-link .story-meta { margin-top: 18px; }
+  .article-list { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .story-link h2 { font-size: 26px; }
-  .story-summary { font-size: 15px; margin-top: 10px; }
-  .article-header h1 { margin-top: 16px; }
-  .article-byline { margin: 18px 0 28px; }
+  .story-summary { font-size: 15px; }
   .article-cover .story-image { aspect-ratio: 1.5; }
   .article-photo-grid { gap: 12px; }
   .read-next .story-link { gap: 16px; grid-template-columns: 28% 1fr; }
