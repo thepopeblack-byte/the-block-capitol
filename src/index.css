@@ -25,7 +25,6 @@
   --muted: var(--color-dark);
   --paper: var(--color-white);
   --line: var(--color-neutral);
-  --line-inverse: var(--color-neutral);
   --orange: var(--color-primary);
   --orange-secondary: var(--color-secondary);
   --accent: var(--color-accent);
