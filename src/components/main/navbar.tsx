@@ -13,18 +13,20 @@ const navItems = [
 ];
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { pathname, hash } = useLocation();
+  const { pathname: path, hash } = useLocation();
+  const pathname = path.replace(/\/+$/, "") || "/";
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!isOpen) return;
+    headerRef.current?.querySelector<HTMLElement>("#main-navigation a")?.focus({ preventScroll: true });
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
         toggleRef.current?.focus();
       }
     };
-    const onOutside = (event: PointerEvent) => {
+    const onOutside = (event: Event) => {
       if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     const desktop = window.matchMedia("(min-width: 1050px)");
@@ -33,10 +35,12 @@ export default function Navbar() {
     };
     document.addEventListener("keydown", onEscape);
     document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     desktop.addEventListener("change", onDesktop);
     return () => {
       document.removeEventListener("keydown", onEscape);
       document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
       desktop.removeEventListener("change", onDesktop);
     };
   }, [isOpen]);
@@ -68,19 +72,12 @@ export default function Navbar() {
               to={to}
               aria-current={
                 `${pathname}${hash}` === to ||
-                (pathname === "/events" && to === "/events") ||
+                (pathname === to && pathname !== "/") ||
                 (pathname.startsWith("/articles/") && to === "/articles")
                   ? "page"
                   : undefined
               }
-              onClick={() => {
-                setIsOpen(false);
-                if (`${pathname}${hash}` === to) {
-                  if (hash)
-                    document.getElementById(hash.slice(1))?.scrollIntoView();
-                  else window.scrollTo({ top: 0, behavior: "smooth" });
-                }
-              }}
+              onClick={() => setIsOpen(false)}
             >
               {name}
             </Link>
@@ -88,6 +85,7 @@ export default function Navbar() {
           <a
             className="button button-primary mobile-community-link"
             href={contactEmailUrl}
+            onClick={() => setIsOpen(false)}
           >
             Email our team <Mail size={17} aria-hidden="true" />
           </a>

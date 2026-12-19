@@ -60,13 +60,13 @@ Local build compose is included as `docker-compose.local.yml`; the SecretVM comp
 
 ## Website content and behavior
 
-- Edit event dates, RSVP links, the admin email, WhatsApp group link, and curriculum in `src/data/site.ts`.
-- Shared layout, page metadata, and route scrolling are in `src/layouts/layout.tsx`.
+- Edit event dates, RSVP links, the admin email, WhatsApp group link, and curriculum in `src/data/site.ts`. Keep the workshop’s `endsAt` timestamp in sync with its date and time. The homepage promotion and RSVP automatically retire at that time in each visitor’s browser.
+- Shared layout and route scrolling are in `src/layouts/layout.tsx`. Page titles and social previews come from `src/data/page-meta.ts`.
 - Enquiries use `admin@theblockcapitol.com`; community links use the supplied WhatsApp group invite. Both are configured in `src/data/site.ts`. It has no newsletter subscription or payment backend.
-- `npm run check` runs ESLint across JavaScript and TypeScript, then checks types and builds the production site.
+- `npm run check` runs ESLint, checks types, builds the site and tests event expiry, page metadata, internal links and local assets.
 - nginx serves `/` and `/events`, redirects `/events/`, and returns HTTP 404 with the React recovery page for unknown routes. Add an nginx route if you add another client-side page.
 - Articles are listed at `/articles`, newest first, with a dedicated URL for each post. Editorial copy lives in `src/content/`; the ordered article registry, publication dates, covers, image dimensions, and inline photo placements are in `src/data/article-metadata.js`. Both the React pages and generated HTML use this registry.
-- `render-articles.mjs` runs after Vite to create article HTML with readable content, canonical URLs, Open Graph metadata, and BlogPosting structured data for direct visits and link previews. The small renderer escapes raw HTML. To add another article, extend the article data and build output, add its explicit nginx route, and update `public/sitemap.xml`.
+- Vite builds `src/prerender.tsx` into `dist-ssr`. The build script `render-articles.mjs` renders Events, Articles and each post from the same React routes used in the browser. Only `dist` is deployed. To add a post, update the article registry, include its content and photos, add an explicit nginx route and update `public/sitemap.xml`.
 - The supplied event photo selections and placements are documented in `docs/photo-selection.md`. Optimized images are committed in `public/`; `scripts/prepare-community-photos.ps1` regenerates them from the original JPEG copies on Windows.
 - Use only the original six brand colors in `src/index.css`; the exact palette and contrast choices are documented in `docs/brand-colors.md`.
 - Partner entries and the past Edge Wallet event are configured in `src/data/site.ts`. The shared partner list appears on the homepage and Events page; supplied partner logos retain their own colors.

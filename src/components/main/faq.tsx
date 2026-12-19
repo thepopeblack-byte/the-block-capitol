@@ -67,9 +67,8 @@ const faqs = [
     answer: (
       <>
         Requirements depend on the opportunity. Some programming knowledge is
-        recommended for the blockchain programme. The{" "}
-        <Link to="/events">Build Series</Link> welcomes beginners—bring your
-        ideas, creativity, and willingness to learn.
+        recommended for the blockchain programme. Check the{" "}
+        <Link to="/events">event details</Link> for individual workshops.
       </>
     ),
   },
@@ -77,7 +76,7 @@ const faqs = [
     question: "Where do I find events and updates?",
     answer: (
       <>
-        Visit our <Link to="/events">Events page</Link> for the Build Series and
+        Visit our <Link to="/events">Events page</Link> for workshops and
         follow the{" "}
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
           WhatsApp group

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { contactEmail, contactEmailUrl, whatsappUrl } from "../../data/site";
@@ -16,10 +16,11 @@ const socials = [
   },
 ];
 export default function Footer() {
+  const { pathname } = useLocation();
   return (
     <footer className="site-footer" id="footer">
       <div className="site-container">
-        <div className="footer-invitation">
+        {pathname === "/" && <div className="footer-invitation">
           <div>
             <p className="eyebrow">Your next chapter starts here</p>
             <h2>
@@ -39,7 +40,7 @@ export default function Footer() {
               Email our team <Mail size={18} aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </div>}
         <div className="footer-grid">
           <div className="footer-about">
             <Link className="brand" to="/" aria-label="The BlockCapitol home">

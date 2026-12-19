@@ -5,6 +5,7 @@ export const whatsappUrl =
 export const beyondNysc = {
   title: "Beyond NYSC",
   date: "2026-12-14",
+  endsAt: "2026-12-14T11:30:00+01:00",
   dates: "Monday, December 14, 2026",
   time: "9:30 AM – 11:30 AM",
   venue: "The BlockCapitol, Kaduna",
@@ -22,7 +23,6 @@ export const buildSeries = {
   dates: "November 9, 10 & 12, 2026",
   time: "10:00 AM – 1:00 PM daily",
   venue: "The BlockCapitol, Kaduna",
-  rsvpUrl: "https://luma.com/wriypu2h",
   flyer: "/build-series-kaduna.png",
 };
 export const edgeWalletEvent = {
@@ -53,7 +53,6 @@ export const edgeWalletMeetup = {
   venue: "The BlockCapitol, Independence Way, Kaduna",
   organizer: "Edge Wallet",
   community: "Africa’s Talking Community Kaduna",
-  rsvpUrl: "https://luma.com/lnny328h",
   flyer: "/events/edge-wallet-meetup-kaduna-2026.jpg",
   topics: [
     "Web3 & privacy basics",

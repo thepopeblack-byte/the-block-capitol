@@ -9,6 +9,7 @@
 }
 :root {
   font-family:
+    "Inter Variable",
     "Inter",
     "Segoe UI",
     system-ui,
@@ -30,7 +31,6 @@
   --on-dark-muted: var(--color-neutral);
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
 body {
@@ -66,6 +66,9 @@ summary {
 :focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 5px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
 }
 ::selection {
   color: var(--ink);

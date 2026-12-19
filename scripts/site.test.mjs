@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import process from "node:process";
+import test from "node:test";
+import { URL } from "node:url";
+
+process.env.NODE_ENV = "production";
+const { paths, render } = await import("../dist-ssr/prerender.js");
+const origin = "https://theblockcapitol.com";
+
+test("event promotion and registration end together at 11:30 WAT", (t) => {
+  const end = Date.parse("2026-12-14T11:30:00+01:00");
+  t.mock.timers.enable({ apis: ["Date"], now: end - 1000 });
+  const events = render("/events").content;
+  assert.match(render("/").content, /href="\/events#beyond-nysc"/);
+  assert.match(events, /https:\/\/luma.com\/y1xxpz84/);
+  assert.equal(events.match(/luma\.com/g)?.length, 1);
+  t.mock.timers.tick(1000);
+  assert.doesNotMatch(render("/").content, /class="featured-event"/);
+  const archive = render("/events").content;
+  assert.doesNotMatch(archive, /luma\.com/);
+  assert.match(archive, /id="past-events"[\s\S]*id="beyond-nysc"/);
+});
+
+test("direct visits have the right metadata and readable content", () => {
+  for (const path of paths) {
+    const html = readFileSync("dist" + path + "/index.html", "utf8");
+    assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'), path);
+    assert.ok(html.includes('property="og:url" content="' + origin + path + '"'), path);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+    assert.equal(html.includes('"BlogPosting"'), path.startsWith("/articles/"), path);
+  }
+});
+
+test("internal links, section targets and image sources exist", () => {
+  const pages = new Map(["/", ...paths].map(path => [path, render(path).content]));
+  for (const [path, content] of pages) {
+    for (const [, href] of content.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(href, origin + path);
+      if (url.origin !== origin) continue;
+      const target = pages.get(url.pathname);
+      if (url.hash) assert.ok(target?.includes('id="' + url.hash.slice(1) + '"'), href);
+      else assert.ok(target || existsSync("dist" + url.pathname), href);
+    }
+  }
+});

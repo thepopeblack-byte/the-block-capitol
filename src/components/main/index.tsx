@@ -7,50 +7,49 @@ import HeroSection from "./hero";
 import JoinNetwork from "./join-network";
 import WhoWeAre from "./who-we-are";
 import Partners from "./partners";
-import { buildSeries } from "../../data/site";
+import { beyondNysc } from "../../data/site";
+import { useUpcomingEvent } from "../../lib/use-upcoming-event";
+
 export default function HomePage() {
+  const upcoming = useUpcomingEvent();
   return (
     <main id="main-content" tabIndex={-1}>
       <HeroSection />
-      <section
+      {upcoming && <section
         className="feature-section"
-        aria-labelledby="build-series-announcement"
+        aria-labelledby="event-announcement"
       >
         <div className="site-container">
           <div className="featured-event">
             <img
-              src={buildSeries.flyer}
-              alt="The BlockCapitol Build Series Kaduna event flyer"
+              src={beyondNysc.flyer}
+              alt="Beyond NYSC workshop flyer"
               width="160"
-              height="240"
+              height="213"
               loading="lazy"
             />
             <div className="featured-event-copy">
-              <p className="eyebrow">Featured event · Learn | Build | Demo</p>
-              <h2 id="build-series-announcement">
-                Your idea.
-                <br />A real-world solution.
-              </h2>
+              <p className="eyebrow">Next at the hub</p>
+              <h2 id="event-announcement">{beyondNysc.title}</h2>
               <p>
-                {buildSeries.title}. Three days of learning, mentorship, and
-                building across AI, blockchain, and digital solutions for
-                Kaduna. Beginners welcome.
+                A workshop for outgoing corps members on scholarships, remote
+                tech roles and finding work after your service year.
               </p>
             </div>
             <div className="featured-event-aside">
               <p>
-                <strong>{buildSeries.dates}</strong>
-                {buildSeries.time}
+                <strong>{beyondNysc.dates}</strong>
+                {beyondNysc.time} WAT
                 <br />
                 Kaduna, Nigeria
               </p>
-              <Link className="button button-primary" to="/events">
-                Explore the event <ArrowUpRight size={17} aria-hidden="true" />
+              <Link className="button button-primary" to="/events#beyond-nysc">
+                View workshop <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
-      </section>
+      </section>}
       <WhoWeAre />
       <BlockchainCourses />
       <BuildingTheFuture />

@@ -1,7 +1,8 @@
 export const buildSeriesArticle = {
   slug: "from-ideas-to-innovation-blockcapitol-build-series",
   title: "From Ideas to Innovation: How the BlockCapitol Build Series Brought Emerging Builders Together in Kaduna",
-  description: "Inside the Kaduna Build Series: three days of practical learning, six team presentations, and three winning solutions recognised with ₦180,000 in cash awards.",
+  shortTitle: "What six teams built at the Kaduna Build Series",
+  description: "Three teams took home ₦180,000 in awards for ideas that tackle everyday problems in housing and small business.",
   category: "Event recap",
   published: "2026-11-16",
   publishedLabel: "November 16, 2026",
@@ -32,7 +33,8 @@ export const buildSeriesArticle = {
 export const edgeWalletArticle = {
   slug: "edge-wallet-africas-talking-kaduna-meetup",
   title: "Edge Wallet × Africa’s Talking Community Kaduna: A Meetup on Privacy and Self-Custody",
-  description: "A recap of the November 14, 2026 meetup at The BlockCapitol: 20 attendees, a live demonstration, interactive Q&A, and 12 verified new wallet setups.",
+  shortTitle: "Privacy and self‑custody at the Edge Wallet meetup",
+  description: "Twenty people joined Africa’s Talking Community Kaduna for a live wallet demo and a conversation about digital privacy.",
   category: "Event recap",
   published: "2026-12-01",
   publishedLabel: "December 1, 2026",
