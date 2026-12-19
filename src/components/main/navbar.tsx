@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Mail, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { contactEmailUrl } from "../../data/site";
 
 const navItems = [
-  { name: "Home", to: "/" },
   { name: "Our hub", to: "/#who-we-are" },
   { name: "Cohorts", to: "/#blockchain-courses" },
   { name: "Events", to: "/events" },
@@ -83,15 +82,15 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            className="button button-primary mobile-community-link"
+            className="button contact-button mobile-contact"
             href={contactEmailUrl}
             onClick={() => setIsOpen(false)}
           >
-            Email our team <Mail size={17} aria-hidden="true" />
+            Get in touch <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </nav>
-        <a className="button button-primary header-cta" href={contactEmailUrl}>
-          Email our team <Mail size={17} aria-hidden="true" />
+        <a className="button contact-button header-cta" href={contactEmailUrl}>
+          Get in touch <ArrowUpRight size={17} aria-hidden="true" />
         </a>
         <button
           className="menu-toggle"

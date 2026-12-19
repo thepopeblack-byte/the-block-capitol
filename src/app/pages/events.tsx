@@ -1,3 +1,4 @@
+import Partners from "../../components/main/partners";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -5,7 +6,7 @@ import {
   Expand, Images, MapPin, X,
 } from "lucide-react";
 import {
-  beyondNysc, buildSeries, edgeWalletEvent, edgeWalletMeetup, partners, whatsappUrl,
+  beyondNysc, buildSeries, edgeWalletEvent, edgeWalletMeetup, whatsappUrl,
 } from "../../data/site";
 import { buildSeriesArticle, edgeWalletArticle } from "../../data/article-metadata";
 import { useUpcomingEvent } from "../../lib/use-upcoming-event";
@@ -187,16 +188,7 @@ export default function EventsPage() {
           </article>
         </div>
       </section>
-      <section className="event-partners" id="partners" aria-labelledby="partners-title">
-        <h2 id="partners-title">Our partners</h2>
-        <ul>
-          {partners.map(({ name, logo, href }) => (
-            <li key={name}>
-              <Link to={href}>{logo ? <img src={logo} width="487" height="305" alt={name} loading="lazy" /> : name}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Partners />
     </main>
   );
 }

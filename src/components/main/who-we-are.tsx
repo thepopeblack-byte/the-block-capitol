@@ -1,87 +1,61 @@
-import {
-  Building2,
-  GraduationCap,
-  Lightbulb,
-  Rocket,
-  Mail,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { contactEmailUrl } from "../../data/site";
-
-const services = [
-  {
-    icon: Building2,
-    title: "Coworking space",
-    copy: "A shared environment for focused work, collaboration, and connecting with other people building ideas into something real.",
-    action: "Enquire about the space",
-  },
-  {
-    icon: GraduationCap,
-    title: "Cohort hub",
-    copy: "Learn alongside others through cohorts and workshops exploring AI, blockchain, Web3, and practical digital skills.",
-    action: "Ask about cohorts",
-  },
-  {
-    icon: Lightbulb,
-    title: "Incubation centre",
-    copy: "A home for early ideas. Connect with our team to explore support as you shape your concept and work through your next steps.",
-    action: "Explore incubation support",
-  },
-  {
-    icon: Rocket,
-    title: "Startup support",
-    copy: "Find guidance, collaborators, and a community to support your journey from an early idea to a growing venture.",
-    action: "Talk about your startup",
-  },
-];
+import BlockchainCourses from "./block-chain-courses";
 
 export default function WhoWeAre() {
+  const { hash } = useLocation();
+  const [expanded, setExpanded] = useState(hash === "#blockchain-curriculum");
+
+  useEffect(() => {
+    if (hash === "#blockchain-curriculum") setExpanded(true);
+  }, [hash]);
+
   return (
-    <section
-      className="section-space"
-      id="who-we-are"
-      aria-labelledby="about-title"
-    >
-      <div className="site-container">
-        <div className="about-intro">
-          <div>
-            <p className="eyebrow">One hub. Many ways forward.</p>
-            <h2 className="section-title" id="about-title">
-              Your space.
-              <br />
-              Your next chapter.
-            </h2>
-          </div>
-          <div className="section-copy">
-            <p>
-              The BlockCapitol is a coworking space, cohort hub, and incubation
-              centre supporting startups in Kaduna. We bring together the space
-              to work, opportunities to learn, and people who can help you move
-              forward.
-            </p>
-            <p>
-              Our focus spans AI, blockchain, and Web3. Whether you’re a
-              founder, freelancer, team, or curious learner, there’s room to
-              explore what you can build here.
-            </p>
-          </div>
+    <section className="hub" id="who-we-are" aria-labelledby="hub-title">
+      <h2 className="eyebrow" id="hub-title">Our hub</h2>
+      <div className="hub-services">
+        <div>
+          <h3>Coworking</h3>
+          <p>
+            Work on your own or bring your team to our shared workspace
+            on Independence Way in Kaduna.
+          </p>
+          <a className="page-link" href={contactEmailUrl + "?subject=Coworking%20availability"}>
+            Ask about a desk <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
-        <div className="value-grid">
-          {services.map(({ icon: Icon, title, copy, action }, index) => (
-            <div className="value-item" key={title}>
-              <div>
-                <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
-                <span>0{index + 1}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-              <a className="text-link service-link" href={contactEmailUrl}>
-                {action}
-                <Mail size={15} aria-hidden="true" />
-              </a>
-            </div>
-          ))}
+        <div id="building-the-future">
+          <h3>Startup support</h3>
+          <p>
+            Share your idea with our team. We can help you find collaborators
+            and explore incubation for your startup.
+          </p>
+          <a className="page-link" href={contactEmailUrl + "?subject=Startup%20support"}>
+            Discuss your idea <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <div id="blockchain-courses">
+          <h3>Learning cohorts</h3>
+          <p>
+            Explore AI in practical workshops or learn to build Web3 apps
+            in our four-month blockchain programme.
+          </p>
+          <button
+            id="blockchain-curriculum"
+            tabIndex={0}
+            type="button"
+            className="page-link"
+            aria-expanded={expanded}
+            aria-controls="course-outline"
+            onClick={() => setExpanded(!expanded)}
+          >
+            Blockchain curriculum <ChevronDown size={17} aria-hidden="true" />
+          </button>
         </div>
       </div>
+      <BlockchainCourses expanded={expanded} />
     </section>
   );
 }

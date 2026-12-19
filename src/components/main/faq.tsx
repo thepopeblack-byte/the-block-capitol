@@ -1,121 +1,71 @@
-import { Mail, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
-import { contactEmail, contactEmailUrl, whatsappUrl } from "../../data/site";
+import { contactEmailUrl } from "../../data/site";
 
-const faqs = [
+const questions = [
   {
-    question: "Who is The BlockCapitol for?",
+    title: "Who can use the space?",
+    answer: "Freelancers, developers, designers, founders and teams are welcome. You can also join a workshop if you’re just starting out in tech.",
+  },
+  {
+    title: "How much does a desk cost?",
     answer: (
       <>
-        Founders, startups, freelancers, teams, developers, designers, and
-        curious learners. Our hub brings together coworking, cohorts,
-        incubation, and startup support in Kaduna.
+        <a href={contactEmailUrl}>Email us</a> with the dates you have in mind and
+        the number of desks you need. We’ll confirm availability, prices and access.
       </>
     ),
   },
   {
-    question: "How can I use the coworking space?",
+    title: "How do I join a cohort?",
     answer: (
       <>
-        Email our team at <a href={contactEmailUrl}>{contactEmail}</a> to ask
-        about current space options, availability, access arrangements, and
-        costs.
+        <a href={contactEmailUrl}>Tell us</a> whether you’re interested in AI or
+        blockchain. We’ll share the next dates, entry requirements, fees and
+        enrolment details.
       </>
     ),
   },
   {
-    question: "How do I explore incubation or startup support?",
+    title: "Do I need coding experience?",
     answer: (
       <>
-        Email <a href={contactEmailUrl}>{contactEmail}</a> about your idea or
-        startup, the stage you’re at, and the kind of support you need. We’ll
-        discuss the available support and next steps with you.
+        We recommend some programming experience for the blockchain programme.
+        For individual workshops, check the <Link to="/events">event details</Link>.
       </>
     ),
   },
   {
-    question: "Which technologies do you focus on?",
+    title: "Can I get support before I launch?",
     answer: (
       <>
-        Our focus spans AI, blockchain, and Web3, with an interest in practical
-        digital solutions for people, local businesses, and startups.
-      </>
-    ),
-  },
-  {
-    question: "How do I join a cohort?",
-    answer: (
-      <>
-        Email our team at <a href={contactEmailUrl}>{contactEmail}</a> about
-        current AI and blockchain learning opportunities, cohort dates, entry
-        requirements, fees, and enrolment.
-      </>
-    ),
-  },
-  {
-    question: "How long do cohorts run?",
-    answer: (
-      <>
-        Schedules depend on the programme. Our blockchain programme runs for
-        four months. Ask our team for the confirmed schedule of any other cohort
-        or workshop you’re interested in.
-      </>
-    ),
-  },
-  {
-    question: "Do I need programming experience?",
-    answer: (
-      <>
-        Requirements depend on the opportunity. Some programming knowledge is
-        recommended for the blockchain programme. Check the{" "}
-        <Link to="/events">event details</Link> for individual workshops.
-      </>
-    ),
-  },
-  {
-    question: "Where do I find events and updates?",
-    answer: (
-      <>
-        Visit our <Link to="/events">Events page</Link> for workshops and
-        follow the{" "}
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-          WhatsApp group
-        </a>{" "}
-        for hub updates.
+        Yes. <a href={contactEmailUrl}>Send us a short description</a> of your idea,
+        what you’ve tried so far and where you’d like help. Our team will talk
+        through the support available to you.
       </>
     ),
   },
 ];
+
 export default function FAQ() {
   return (
-    <section className="section-space" id="faq" aria-labelledby="faq-title">
-      <div className="site-container faq-grid">
-        <div className="faq-intro">
-          <p className="eyebrow">A little more clarity</p>
-          <h2 className="section-title" id="faq-title">
-            Good questions.
-            <br />
-            Clear answers.
-          </h2>
-          <p className="section-copy">
-            Get to know the space, learning opportunities, and support available
-            through our hub.
-          </p>
-          <a className="text-link" href={contactEmailUrl}>
-            Email us with your question <Mail size={16} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="faq-list">
-          {faqs.map(({ question, answer }) => (
-            <details className="faq-item" key={question}>
-              <summary>
-                {question}
-                <Plus aria-hidden="true" />
-              </summary>
-              <div>{answer}</div>
-            </details>
-          ))}
-        </div>
+    <section className="home-faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Common questions<span>.</span></h2>
+        <a className="page-link" href={contactEmailUrl}>
+          Ask our team <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+      <div>
+        {questions.map(({ title, answer }) => (
+          <details className="faq-item" key={title}>
+            <summary>
+              {title}
+              <Plus size={19} aria-hidden="true" />
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

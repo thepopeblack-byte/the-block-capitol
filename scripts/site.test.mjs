@@ -12,11 +12,11 @@ test("event promotion and registration end together at 11:30 WAT", (t) => {
   const end = Date.parse("2026-12-14T11:30:00+01:00");
   t.mock.timers.enable({ apis: ["Date"], now: end - 1000 });
   const events = render("/events").content;
-  assert.match(render("/").content, /href="\/events#beyond-nysc"/);
+  assert.match(render("/").content, /class="home-event"[^>]*href="\/events#beyond-nysc"/);
   assert.match(events, /https:\/\/luma.com\/y1xxpz84/);
   assert.equal(events.match(/luma\.com/g)?.length, 1);
   t.mock.timers.tick(1000);
-  assert.doesNotMatch(render("/").content, /class="featured-event"/);
+  assert.doesNotMatch(render("/").content, /class="home-event"/);
   const archive = render("/events").content;
   assert.doesNotMatch(archive, /luma\.com/);
   assert.match(archive, /id="past-events"[\s\S]*id="beyond-nysc"/);

@@ -1,9 +1,10 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { FaXTwitter } from "react-icons/fa6";
 import { FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { contactEmail, contactEmailUrl, whatsappUrl } from "../../data/site";
 const socials = [
-  { name: "WhatsApp group", href: whatsappUrl, icon: FaWhatsapp },
+  { name: "WhatsApp", href: whatsappUrl, icon: FaWhatsapp },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/company/theblockcapitol",
@@ -14,33 +15,12 @@ const socials = [
     href: "https://www.youtube.com/@TheBlockCapitol",
     icon: FaYoutube,
   },
+  { name: "X", href: "https://x.com/theblockcapitol", icon: FaXTwitter },
 ];
 export default function Footer() {
-  const { pathname } = useLocation();
   return (
     <footer className="site-footer" id="footer">
       <div className="site-container">
-        {pathname === "/" && <div className="footer-invitation">
-          <div>
-            <p className="eyebrow">Your next chapter starts here</p>
-            <h2>
-              Work. Learn.
-              <br />
-              Build your next chapter.
-            </h2>
-          </div>
-          <div>
-            <p>
-              Looking for a place to work, a cohort, or support for your
-              startup?
-              <br />
-              Let’s start a conversation.
-            </p>
-            <a className="button button-primary" href={contactEmailUrl}>
-              Email our team <Mail size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </div>}
         <div className="footer-grid">
           <div className="footer-about">
             <Link className="brand" to="/" aria-label="The BlockCapitol home">
@@ -52,10 +32,6 @@ export default function Footer() {
                 </span>
               </span>
             </Link>
-            <p>
-              Coworking. Cohorts. Incubation. Startup support.
-              <br />A hub for AI, blockchain & Web3 in Kaduna.
-            </p>
             <span className="footer-location">
               <MapPin size={15} aria-hidden="true" /> Kaduna, Nigeria
             </span>
@@ -66,15 +42,15 @@ export default function Footer() {
           </div>
           <nav aria-label="Explore BlockCapitol">
             <h3>Explore</h3>
-            <Link to="/#who-we-are">Our space & support</Link>
-            <Link to="/#blockchain-courses">Cohorts & learning</Link>
+            <Link to="/#who-we-are">Our hub</Link>
+            <Link to="/#blockchain-courses">Cohorts</Link>
             <Link to="/events">Events</Link>
             <Link to="/articles">Articles</Link>
             <Link to="/#partners">Partners</Link>
             <Link to="/#faq">FAQs</Link>
           </nav>
           <nav aria-label="Connect with BlockCapitol">
-            <h3>Stay connected</h3>
+            <h3>Connect</h3>
             {socials.map(({ name, href, icon: Icon }) => (
               <a
                 key={name}
@@ -87,20 +63,12 @@ export default function Footer() {
                 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             ))}
-            <a
-              href="https://x.com/theblockcapitol"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Follow us on X <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
           </nav>
         </div>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} The BlockCapitol. All rights reserved.
           </span>
-          <span>Built around people. Powered by possibility.</span>
         </div>
       </div>
     </footer>
