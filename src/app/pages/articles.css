@@ -37,7 +37,7 @@
   letter-spacing: -.01em;
   font-size: 16px;
   max-width: 51ch;
-  color: var(--ink);
+  color: var(--muted);
 }
 .article-page { padding-top: clamp(24px, 3.6vw, 50px); }
 .article-header,
@@ -71,7 +71,7 @@
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--muted);
 }
 .article-prose,
 .read-next {

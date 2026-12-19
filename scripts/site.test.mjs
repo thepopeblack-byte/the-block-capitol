@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import process from "node:process";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import { URL } from "node:url";
 
 process.env.NODE_ENV = "production";
@@ -41,6 +42,32 @@ test("internal links, section targets and image sources exist", () => {
       const target = pages.get(url.pathname);
       if (url.hash) assert.ok(target?.includes('id="' + url.hash.slice(1) + '"'), href);
       else assert.ok(target || existsSync("dist" + url.pathname), href);
+    }
+  }
+});
+
+test("the first paint respects a saved theme and falls back to the device", () => {
+  for (const path of ["", ...paths]) {
+    const html = readFileSync("dist" + path + "/index.html", "utf8");
+    const head = html.split("</head>")[0];
+    const bootstrap = head.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(bootstrap, "Theme script missing on " + path);
+    for (const [saved, dark, expected] of [
+      ["dark", false, "dark"], ["light", true, "light"],
+      [null, true, "dark"], ["invalid", false, "light"], [undefined, true, "dark"],
+    ]) {
+      const dataset = {};
+      const scheme = {};
+      runInNewContext(bootstrap, {
+        document: { documentElement: { dataset }, querySelector: () => scheme },
+        matchMedia: () => ({ matches: dark }),
+        localStorage: { getItem() {
+          if (saved === undefined) throw new Error("Storage disabled");
+          return saved;
+        } },
+      });
+      assert.equal(dataset.theme, expected);
+      assert.equal(scheme.content, expected);
     }
   }
 });

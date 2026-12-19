@@ -8,6 +8,7 @@
   --color-white: #ffffff;
 }
 :root {
+  color-scheme: light;
   font-family:
     "Inter Variable",
     "Inter",
@@ -29,6 +30,12 @@
   --orange-secondary: var(--color-secondary);
   --accent: var(--color-accent);
   --on-dark-muted: var(--color-neutral);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: var(--color-white);
+  --muted: var(--color-neutral);
+  --paper: var(--color-dark);
 }
 html {
   scroll-padding-top: 100px;
@@ -71,7 +78,7 @@ summary {
   outline: none;
 }
 ::selection {
-  color: var(--ink);
+  color: var(--color-dark);
   background: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -82,7 +89,7 @@ summary {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

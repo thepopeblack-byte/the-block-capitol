@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import ThemeToggle from "./theme-toggle";
 import { contactEmailUrl } from "../../data/site";
 
 const navItems = [
@@ -89,24 +90,27 @@ export default function Navbar() {
             Get in touch <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </nav>
-        <a className="button contact-button header-cta" href={contactEmailUrl}>
-          Get in touch <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          ref={toggleRef}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isOpen}
-          aria-controls="main-navigation"
-        >
-          {isOpen ? (
-            <X size={23} aria-hidden="true" />
-          ) : (
-            <Menu size={23} aria-hidden="true" />
-          )}
-        </button>
+        <div className="header-actions">
+          <ThemeToggle />
+          <a className="button contact-button header-cta" href={contactEmailUrl}>
+            Get in touch <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <button
+            className="menu-toggle"
+            type="button"
+            ref={toggleRef}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
+            aria-controls="main-navigation"
+          >
+            {isOpen ? (
+              <X size={23} aria-hidden="true" />
+            ) : (
+              <Menu size={23} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

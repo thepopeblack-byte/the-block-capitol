@@ -9,7 +9,20 @@
       content="A coworking space, cohort hub, incubation centre, and startup support community in Kaduna. Work, learn, and build across AI, blockchain, and Web3."
     />
     <meta name="robots" content="index,follow" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ef411e" />
+    <script>
+      // Apply the saved choice before the stylesheet and prerendered pages paint.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("blockcapitol-theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
+      })();
+    </script>
     <link rel="canonical" href="https://theblockcapitol.com/" />
     <meta
       property="og:title"

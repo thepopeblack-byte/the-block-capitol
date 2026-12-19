@@ -55,7 +55,7 @@
 }
 .button-primary {
   background: var(--orange);
-  color: var(--ink);
+  color: var(--color-dark);
 }
 .button-primary:hover {
   background: var(--orange-secondary);
@@ -68,11 +68,12 @@
 }
 .button-secondary:hover {
   background: var(--accent);
-  border-color: var(--ink);
+  color: var(--color-dark);
+  border-color: var(--color-dark);
 }
 .button-light {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-white);
+  color: var(--color-dark);
 }
 .button-light:hover {
   background: var(--accent);
@@ -96,7 +97,6 @@
   top: 0;
   z-index: 40;
   background: var(--paper);
-
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
@@ -160,6 +160,35 @@
   height: 2px;
   background: var(--orange);
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.theme-toggle,
+.menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+}
+.theme-toggle:hover,
+.menu-toggle:hover {
+  border-color: var(--orange);
+}
+.switch-to-light {
+  display: none;
+}
+[data-theme="dark"] .switch-to-dark {
+  display: none;
+}
+[data-theme="dark"] .switch-to-light {
+  display: block;
+  color: var(--accent);
+}
 .contact-button {
   min-height: 44px;
   padding: 10px 19px;
@@ -168,8 +197,9 @@
 }
 .contact-button:hover {
   background: var(--orange);
-  color: var(--ink);
+  color: var(--color-dark);
 }
+:root:not([data-theme]) .theme-toggle,
 .mobile-contact,
 .menu-toggle {
   display: none;
@@ -178,8 +208,11 @@ summary::-webkit-details-marker {
   display: none;
 }
 .site-footer {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+[data-theme="dark"] .site-footer {
+  border-top: 1px solid var(--line);
 }
 .footer-grid {
   display: grid;
@@ -204,7 +237,7 @@ summary::-webkit-details-marker {
   gap: 8px;
   margin-top: 14px;
   max-width: 100%;
-  color: var(--paper);
+  color: var(--color-white);
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -231,7 +264,7 @@ summary::-webkit-details-marker {
   letter-spacing: 0.12em;
   font-weight: 650;
   margin-bottom: 6px;
-  color: var(--paper);
+  color: var(--color-white);
 }
 .footer-grid nav a {
   display: inline-flex;
@@ -281,14 +314,12 @@ summary::-webkit-details-marker {
   .header-cta {
     display: none;
   }
+  .header-inner,
+  .header-actions {
+    gap: 8px;
+  }
   .menu-toggle {
     display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
   }
   .main-nav {
     display: none;

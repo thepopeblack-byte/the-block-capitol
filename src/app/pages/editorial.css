@@ -38,7 +38,7 @@
   overflow: hidden;
   border-radius: 14px;
   aspect-ratio: 1.65;
-  background: var(--ink);
+  background: var(--color-dark);
 }
 .story-image img {
   display: block;
@@ -59,7 +59,7 @@
   font-weight: 500;
   letter-spacing: -.01em;
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--muted);
 }
 .story-meta > span {
   display: flex;
