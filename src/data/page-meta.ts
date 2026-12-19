@@ -1,4 +1,5 @@
 import { articles } from "./articles";
+import { contactEmail, streetAddress } from "./site";
 
 const origin = "https://theblockcapitol.com";
 const pages: Record<string, { title: string; description: string }> = {
@@ -40,6 +41,13 @@ export function pageMeta(path: string) {
     headline: article.title, description, datePublished: article.published,
     author: { "@type": "Organization", name: article.author, url: origin + "/" },
     image: social["og:image"], mainEntityOfPage: url,
+  } : pathname === "/" ? {
+    "@context": "https://schema.org", "@type": "LocalBusiness",
+    name: "The BlockCapitol", url, email: contactEmail, image: social["og:image"],
+    address: {
+      "@type": "PostalAddress", streetAddress,
+      addressLocality: "Kaduna", addressRegion: "Kaduna", addressCountry: "NG",
+    },
   } : null;
   return { title, description, url, social, schema, indexable: !!(article || pages[pathname]) };
 }

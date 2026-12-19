@@ -33,6 +33,22 @@ test("direct visits have the right metadata and readable content", () => {
   }
 });
 
+test("Google Maps links and homepage metadata use the same Kaduna address", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  const business = JSON.parse(html.match(/<script id="page-schema"[^>]*>(.*?)<\/script>/)[1]);
+  assert.equal(business["@type"], "LocalBusiness");
+  assert.equal(business.name, "The BlockCapitol");
+  assert.equal(business.address.streetAddress, "No. 28 Independence Way");
+  const address = "No. 28 Independence Way, Kaduna, Nigeria";
+  for (const path of ["/", ...paths]) {
+    const page = render(path);
+    const href = page.content.match(/class="footer-location" href="([^"]+)"/)?.[1];
+    assert.equal(href, "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(address), path);
+    assert.ok(page.content.includes(address), path);
+    assert.equal(page.schema?.["@type"] === "LocalBusiness", path === "/");
+  }
+});
+
 test("internal links, section targets and image sources exist", () => {
   const pages = new Map(["/", ...paths].map(path => [path, render(path).content]));
   for (const [path, content] of pages) {

@@ -8,15 +8,21 @@ process.env.NODE_ENV = "production";
 const { paths, render } = await import("./dist-ssr/prerender.js");
 const template = await readFile(new URL("./dist/index.html", import.meta.url), "utf8");
 
+function schemaTag(schema) {
+  const data = JSON.stringify(schema).replace(/</g, "\\u003c");
+  return '<script id="page-schema" type="application/ld+json">' + data + '</script>';
+}
+
+const homeSchema = schemaTag(render("/").schema);
+await writeFile(new URL("./dist/index.html", import.meta.url),
+  template.replace("</head>", () => homeSchema + "\n</head>"));
+
 for (const path of paths) {
   const page = render(path);
   const tags = Object.entries(page.social).map(([property, value]) =>
     '<meta property="' + property + '" content="' + escapeHtml(value) + '" />'
   );
-  if (page.schema) {
-    const data = JSON.stringify(page.schema).replace(/</g, "\\u003c");
-    tags.push('<script id="article-schema" type="application/ld+json">' + data + '</script>');
-  }
+  if (page.schema) tags.push(schemaTag(page.schema));
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + escapeHtml(page.title) + "</title>")
     .replace(/<meta\s+name="description"[^>]*>/, () => '<meta name="description" content="' + escapeHtml(page.description) + '" />')

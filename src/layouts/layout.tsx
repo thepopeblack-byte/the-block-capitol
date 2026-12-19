@@ -24,10 +24,10 @@ export default function RootLayout() {
     for (const [property, value] of Object.entries(meta.social)) {
       document.querySelector(`meta[property="${property}"]`)?.setAttribute("content", value);
     }
-    document.getElementById("article-schema")?.remove();
+    document.getElementById("page-schema")?.remove();
     if (meta.schema) {
       const schema = document.createElement("script");
-      schema.id = "article-schema";
+      schema.id = "page-schema";
       schema.type = "application/ld+json";
       schema.textContent = JSON.stringify(meta.schema);
       document.head.appendChild(schema);

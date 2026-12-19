@@ -2,13 +2,19 @@ export const contactEmail = "admin@theblockcapitol.com";
 export const contactEmailUrl = `mailto:${contactEmail}`;
 export const whatsappUrl =
   "https://chat.whatsapp.com/DxFc0h7uzye0RVtWAHQtHW?s=cl&p=a&mlu=4&ilr=4&iam=2";
+export const streetAddress = "No. 28 Independence Way";
+export const hubCity = "Kaduna, Nigeria";
+export const hubAddress = `${streetAddress}, ${hubCity}`;
+export const hubMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hubAddress)}`;
+const hubVenue = `The BlockCapitol, ${hubAddress}`;
+
 export const beyondNysc = {
   title: "Beyond NYSC",
   date: "2026-12-14",
   endsAt: "2026-12-14T11:30:00+01:00",
   dates: "Monday, December 14, 2026",
   time: "9:30 AM – 11:30 AM",
-  venue: "The BlockCapitol, Kaduna",
+  venue: hubVenue,
   rsvpUrl: "https://luma.com/y1xxpz84",
   flyer: "/events/beyond-nysc-december-2026.png",
   partners: ["Bannuu Allied Partners Ltd", "InfoHive Education Consulting"],
@@ -22,13 +28,13 @@ export const buildSeries = {
   title: "The BlockCapitol Build Series",
   dates: "November 9, 10 & 12, 2026",
   time: "10:00 AM – 1:00 PM daily",
-  venue: "The BlockCapitol, Kaduna",
+  venue: hubVenue,
   flyer: "/build-series-kaduna.png",
 };
 export const edgeWalletEvent = {
   title: "Edge Wallet at The BlockCapitol",
   organizer: "Edge Wallet",
-  venue: "The BlockCapitol, Kaduna",
+  venue: hubVenue,
   logo: "/partners/edge-wallet-logo.png",
   description:
     "A look back at a community event organized by Edge Wallet at our hub, bringing people together to learn, share ideas, and connect.",
@@ -50,7 +56,7 @@ export const edgeWalletMeetup = {
   date: "2026-11-14",
   dates: "Saturday, November 14, 2026",
   time: "10:00 AM – 1:00 PM",
-  venue: "The BlockCapitol, Independence Way, Kaduna",
+  venue: hubVenue,
   organizer: "Edge Wallet",
   community: "Africa’s Talking Community Kaduna",
   flyer: "/events/edge-wallet-meetup-kaduna-2026.jpg",

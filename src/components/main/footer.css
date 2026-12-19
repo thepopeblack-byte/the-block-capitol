@@ -26,12 +26,14 @@
 }
 .footer-location {
   display: flex;
+  width: fit-content;
   align-items: center;
   gap: 8px;
   margin-top: 20px;
   font-size: 14px;
   letter-spacing: -.015em;
 }
+.footer-location span span { white-space: nowrap; }
 .footer-location svg,
 .footer-email svg {
   flex: none;
@@ -97,6 +99,7 @@
   background: var(--orange);
   color: var(--color-dark);
 }
+.footer-location:hover,
 .footer-links a:hover,
 .footer-email:hover,
 .footer-socials a:hover {

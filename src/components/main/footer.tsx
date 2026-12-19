@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
-import { contactEmail, contactEmailUrl, whatsappUrl } from "../../data/site";
+import { contactEmail, contactEmailUrl, hubAddress, hubCity, hubMapUrl, streetAddress, whatsappUrl } from "../../data/site";
 import "./footer.css";
 
 const socials = [
@@ -34,10 +34,17 @@ export default function Footer() {
               </span>
             </span>
           </Link>
-          <p className="footer-location">
+          <a
+            className="footer-location"
+            href={hubMapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${hubAddress} (open in Google Maps)`}
+            title="Open in Google Maps"
+          >
             <MapPin size={16} aria-hidden="true" />
-            Independence Way, Kaduna, Nigeria
-          </p>
+            <span>{streetAddress}, <span>{hubCity}</span></span>
+          </a>
         </div>
 
         <nav className="footer-explore" aria-labelledby="footer-explore-title">

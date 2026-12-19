@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { contactEmailUrl } from "../../data/site";
+import { contactEmailUrl, streetAddress } from "../../data/site";
 import BlockchainCourses from "./block-chain-courses";
 
 export default function WhoWeAre() {
@@ -20,7 +20,7 @@ export default function WhoWeAre() {
           <h3>Coworking</h3>
           <p>
             Work on your own or bring your team to our shared workspace
-            on Independence Way in Kaduna.
+            at {streetAddress} in Kaduna.
           </p>
           <a className="page-link" href={contactEmailUrl + "?subject=Coworking%20availability"}>
             Ask about a desk <ArrowUpRight size={17} aria-hidden="true" />
